@@ -1,0 +1,58 @@
+{
+  "name": "n8n-nodes-hols",
+  "version": "1.0.1",
+  "description": "Hols (AI customer support by ANESP) for n8n: a trigger for conversation events and actions to reply, release, add FAQs",
+  "keywords": [
+    "n8n-community-node-package",
+    "hols",
+    "customer support",
+    "chatbot",
+    "whatsapp"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/anesphq-ui/n8n-nodes-hols#readme",
+  "bugs": {
+    "url": "https://github.com/anesphq-ui/n8n-nodes-hols/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anesphq-ui/n8n-nodes-hols.git"
+  },
+  "author": {
+    "name": "ANESP"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "index.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc && cp nodes/Hols/hols.png dist/nodes/Hols/",
+    "test": "npm run build && node --test test/*.test.js",
+    "lint": "eslint credentials nodes package.json",
+    "prepublishOnly": "npm run lint && npm test"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/HolsApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Hols/Hols.node.js",
+      "dist/nodes/Hols/HolsTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "@typescript-eslint/parser": "8.46.4",
+    "eslint": "9.39.1",
+    "eslint-plugin-n8n-nodes-base": "2.0.0",
+    "n8n-workflow": "2.48.4",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

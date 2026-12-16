@@ -1,0 +1,37 @@
+name: Publish
+
+# On main: lint and test; publish to npm with provenance when package.json has
+# a version that is not on npm yet. Pull requests: lint and test only.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # npm provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - name: Publish unless this version is on npm
+        if: github.event_name != 'pull_request'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          v=$(node -p "require('./package.json').version")
+          if npm view "n8n-nodes-hols@$v" version >/dev/null 2>&1; then
+            echo "n8n-nodes-hols@$v is already on npm"
+          else
+            npm publish --provenance --access public
+          fi
