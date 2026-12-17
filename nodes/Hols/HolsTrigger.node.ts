@@ -17,7 +17,7 @@ export class HolsTrigger implements INodeType {
   description: INodeTypeDescription = {
     displayName: 'Hols Trigger',
     name: 'holsTrigger',
-    icon: 'file:hols.png',
+    icon: { light: 'file:hols.svg', dark: 'file:hols.svg' },
     group: ['trigger'],
     version: 1,
     subtitle: '={{$parameter["events"].join(", ")}}',

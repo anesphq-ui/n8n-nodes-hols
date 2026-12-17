@@ -2,6 +2,7 @@ import type {
   IAuthenticateGeneric,
   ICredentialTestRequest,
   ICredentialType,
+  Icon,
   INodeProperties,
 } from 'n8n-workflow';
 
@@ -12,6 +13,8 @@ export class HolsApi implements ICredentialType {
   name = 'holsApi';
 
   displayName = 'Hols API';
+
+  icon: Icon = { light: 'file:hols.svg', dark: 'file:hols.svg' };
 
   documentationUrl = 'https://anesphq.org';
 

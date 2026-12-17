@@ -5,7 +5,7 @@ import type {
   INodeType,
   INodeTypeDescription,
 } from 'n8n-workflow';
-import { NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
+import { NodeApiError, NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
 
 import { getWidgets, holsApiRequest, seg } from './GenericFunctions';
 
@@ -14,7 +14,7 @@ export class Hols implements INodeType {
   description: INodeTypeDescription = {
     displayName: 'Hols',
     name: 'hols',
-    icon: 'file:hols.png',
+    icon: { light: 'file:hols.svg', dark: 'file:hols.svg' },
     group: ['output'],
     version: 1,
     subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
@@ -59,8 +59,7 @@ export class Hols implements INodeType {
         displayOptions: { show: { resource: ['faq'] } },
         options: [
           { name: 'Create', value: 'create', action: 'Add an FAQ', description: 'Add a question and its answer; Hols answers it from now on' },
-          // eslint-disable-next-line n8n-nodes-base/node-param-operation-option-action-miscased -- "FAQs" is an acronym
-          { name: 'Get Many', value: 'getAll', action: 'Get many FAQs' },
+          { name: 'Get Many', value: 'getAll', action: 'Get many frequently asked questions' },
         ],
         default: 'create',
       },
@@ -230,7 +229,10 @@ export class Hols implements INodeType {
           out.push({ json: { error: (error as Error).message }, pairedItem: { item: i } });
           continue;
         }
-        throw error;
+        // Hols API errors are NodeApiError already; anything else gets the item's context.
+        throw error instanceof NodeApiError || error instanceof NodeOperationError
+          ? error
+          : new NodeOperationError(this.getNode(), error as Error, { itemIndex: i });
       }
     }
     return [out];

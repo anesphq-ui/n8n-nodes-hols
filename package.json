@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-hols",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Hols (AI customer support by ANESP) for n8n: a trigger for conversation events and actions to reply, release, add FAQs",
   "keywords": [
     "n8n-community-node-package",
@@ -19,7 +19,8 @@
     "url": "git+https://github.com/anesphq-ui/n8n-nodes-hols.git"
   },
   "author": {
-    "name": "ANESP"
+    "name": "ANESP",
+    "email": "vfm@anesphq.org"
   },
   "engines": {
     "node": ">=20"
@@ -29,9 +30,9 @@
     "dist"
   ],
   "scripts": {
-    "build": "rm -rf dist && tsc && cp nodes/Hols/hols.png dist/nodes/Hols/",
+    "build": "rm -rf dist && tsc && cp nodes/Hols/hols.svg dist/nodes/Hols/ && cp credentials/hols.svg dist/credentials/",
     "test": "npm run build && node --test test/*.test.js",
-    "lint": "eslint credentials nodes package.json",
+    "lint": "eslint package.json \"{nodes,credentials}/**/*.{js,ts,json}\"",
     "prepublishOnly": "npm run lint && npm test"
   },
   "n8n": {
@@ -45,9 +46,10 @@
     ]
   },
   "devDependencies": {
+    "@n8n/eslint-plugin-community-nodes": "1.7.1",
     "@types/node": "22.19.1",
     "@typescript-eslint/parser": "8.46.4",
-    "eslint": "9.39.1",
+    "eslint": "9.29.0",
     "eslint-plugin-n8n-nodes-base": "2.0.0",
     "n8n-workflow": "2.48.4",
     "typescript": "5.9.3"

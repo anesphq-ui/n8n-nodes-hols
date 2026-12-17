@@ -67,7 +67,7 @@ test('package.json declares the built files; the icon is shipped', () => {
   const pkg = require('../package.json');
   assert.ok(pkg.keywords.includes('n8n-community-node-package'));
   for (const f of [...pkg.n8n.credentials, ...pkg.n8n.nodes]) assert.ok(fs.existsSync(path.join(__dirname, '..', f)), f);
-  assert.ok(fs.existsSync(path.join(__dirname, '..', 'dist/nodes/Hols/hols.png')));
+  for (const f of ['dist/nodes/Hols/hols.svg', 'dist/credentials/hols.svg']) assert.ok(fs.existsSync(path.join(__dirname, '..', f)), f);
 });
 
 test('events are the Hols event types', () => {
