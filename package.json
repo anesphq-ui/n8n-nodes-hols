@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-hols",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Hols (AI customer support by ANESP) for n8n: a trigger for conversation events and actions to reply, release, add FAQs",
   "keywords": [
     "n8n-community-node-package",
@@ -20,7 +20,7 @@
   },
   "author": {
     "name": "ANESP",
-    "email": "vfm@anesphq.org"
+    "email": "dev@anesphq.org"
   },
   "engines": {
     "node": ">=20"
